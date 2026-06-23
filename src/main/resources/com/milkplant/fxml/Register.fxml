@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.milkplant.controller.RegisterController"
+            prefWidth="1100" prefHeight="720"
+            stylesheets="@../css/style.css">
+
+    <center>
+        <HBox alignment="CENTER" prefWidth="1100" prefHeight="720">
+
+            <VBox alignment="CENTER" spacing="12" prefWidth="460"
+                  styleClass="login-left-panel">
+                <padding><Insets top="60" right="50" bottom="60" left="50"/></padding>
+                <Label text="🥛" style="-fx-font-size:52px;"/>
+                <Label text="Молочный комбинат" styleClass="login-brand-title"/>
+                <Label text="энгельсский" styleClass="login-brand-title"/>
+            </VBox>
+
+            <VBox alignment="CENTER" spacing="16" HBox.hgrow="ALWAYS"
+                  styleClass="login-right-panel">
+                <padding><Insets top="60" right="70" bottom="60" left="70"/></padding>
+                <Label text="Создать аккаунт" styleClass="login-welcome"/>
+                <Label text="Заполните данные для регистрации" styleClass="login-sub"/>
+
+                <VBox spacing="6" maxWidth="360">
+                    <Label text="Email" styleClass="form-label"/>
+                    <TextField fx:id="emailField" promptText="your@email.com" styleClass="login-field"/>
+                    <Label text="Пароль" styleClass="form-label"/>
+                    <PasswordField fx:id="passwordField" promptText="Минимум 6 символов" styleClass="login-field"/>
+                    <Label text="Подтверждение пароля" styleClass="form-label"/>
+                    <PasswordField fx:id="confirmField" promptText="Повторите пароль" styleClass="login-field"/>
+                </VBox>
+
+                <VBox spacing="8" maxWidth="360">
+                    <Button fx:id="registerBtn" text="Зарегистрироваться" maxWidth="Infinity"
+                            onAction="#onRegister" styleClass="primary-btn" prefHeight="42"/>
+                    <Button text="← Назад к входу" maxWidth="Infinity"
+                            onAction="#onBack" styleClass="secondary-btn" prefHeight="38"/>
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

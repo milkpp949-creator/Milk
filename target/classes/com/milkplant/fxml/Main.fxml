@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.milkplant.controller.MainController"
+            prefWidth="1100" prefHeight="720"
+            stylesheets="@../css/style.css">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="app-header">
+            <padding><Insets top="0" right="20" bottom="0" left="20"/></padding>
+            <Label text="🥛" style="-fx-font-size:22px;"/>
+            <Label text="Молочный комбинат энгельсский" styleClass="header-title"/>
+            <HBox HBox.hgrow="ALWAYS"/>
+            <Button text="⟳  Обновить" onAction="#onRefresh" styleClass="header-btn"/>
+            <Button text="Выйти" onAction="#onLogout" styleClass="header-logout-btn"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tabs">
+
+            <Tab text="📊  Сводка">
+                <ScrollPane fitToWidth="true" styleClass="tab-scroll">
+                    <VBox spacing="20" styleClass="tab-content">
+                        <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+                        <Label text="Сводка по предприятию" styleClass="section-title"/>
+
+                        <HBox spacing="16">
+                            <VBox HBox.hgrow="ALWAYS"
+                                  style="-fx-background-color:#1A6BB0; -fx-background-radius:10; -fx-padding:18 20 18 20; -fx-spacing:4; -fx-effect:dropshadow(gaussian,#00000033,8,0,0,3);">
+                                <Label text="Новые заявки"       style="-fx-text-fill:white; -fx-font-size:12px;"/>
+                                <Label fx:id="statNewOrders" text="—" style="-fx-text-fill:white; -fx-font-size:34px; -fx-font-weight:bold;"/>
+                                <Label text="ожидают обработки"  style="-fx-text-fill:#DDDDDD; -fx-font-size:11px;"/>
+                            </VBox>
+                            <VBox HBox.hgrow="ALWAYS"
+                                  style="-fx-background-color:#27AE60; -fx-background-radius:10; -fx-padding:18 20 18 20; -fx-spacing:4; -fx-effect:dropshadow(gaussian,#00000033,8,0,0,3);">
+                                <Label text="Выполнено заявок"   style="-fx-text-fill:white; -fx-font-size:12px;"/>
+                                <Label fx:id="statDoneOrders" text="—" style="-fx-text-fill:white; -fx-font-size:34px; -fx-font-weight:bold;"/>
+                                <Label text="за всё время"       style="-fx-text-fill:#DDDDDD; -fx-font-size:11px;"/>
+                            </VBox>
+                            <VBox HBox.hgrow="ALWAYS"
+                                  style="-fx-background-color:#16A085; -fx-background-radius:10; -fx-padding:18 20 18 20; -fx-spacing:4; -fx-effect:dropshadow(gaussian,#00000033,8,0,0,3);">
+                                <Label text="Выручка"            style="-fx-text-fill:white; -fx-font-size:12px;"/>
+                                <Label fx:id="statRevenue" text="—" style="-fx-text-fill:white; -fx-font-size:34px; -fx-font-weight:bold;"/>
+                                <Label text="по выполненным"     style="-fx-text-fill:#DDDDDD; -fx-font-size:11px;"/>
+                            </VBox>
+                        </HBox>
+
+                        <HBox spacing="16">
+                            <VBox HBox.hgrow="ALWAYS"
+                                  style="-fx-background-color:#E67E22; -fx-background-radius:10; -fx-padding:18 20 18 20; -fx-spacing:4; -fx-effect:dropshadow(gaussian,#00000033,8,0,0,3);">
+                                <Label text="Низкий остаток"       style="-fx-text-fill:white; -fx-font-size:12px;"/>
+                                <Label fx:id="statLowStock" text="—" style="-fx-text-fill:white; -fx-font-size:34px; -fx-font-weight:bold;"/>
+                                <Label text="позиций менее 50 ед." style="-fx-text-fill:#DDDDDD; -fx-font-size:11px;"/>
+                            </VBox>
+                            <VBox HBox.hgrow="ALWAYS"
+                                  style="-fx-background-color:#8E44AD; -fx-background-radius:10; -fx-padding:18 20 18 20; -fx-spacing:4; -fx-effect:dropshadow(gaussian,#00000033,8,0,0,3);">
+                                <Label text="Позиций продукции"   style="-fx-text-fill:white; -fx-font-size:12px;"/>
+                                <Label fx:id="statProducts" text="—" style="-fx-text-fill:white; -fx-font-size:34px; -fx-font-weight:bold;"/>
+                                <Label text="в ассортименте"      style="-fx-text-fill:#DDDDDD; -fx-font-size:11px;"/>
+                            </VBox>
+                            <VBox HBox.hgrow="ALWAYS"
+                                  style="-fx-background-color:#5D6D7E; -fx-background-radius:10; -fx-padding:18 20 18 20; -fx-spacing:4; -fx-effect:dropshadow(gaussian,#00000033,8,0,0,3);">
+                                <Label text="Поставщиков"         style="-fx-text-fill:white; -fx-font-size:12px;"/>
+                                <Label fx:id="statSuppliers" text="—" style="-fx-text-fill:white; -fx-font-size:34px; -fx-font-weight:bold;"/>
+                                <Label text="в базе"              style="-fx-text-fill:#DDDDDD; -fx-font-size:11px;"/>
+                            </VBox>
+                        </HBox>
+
+                        <Separator/>
+                        <Label text="Подсказки" styleClass="section-title"/>
+                        <VBox spacing="6" styleClass="hint-box">
+                            <Label text="🟡  Жёлтые строки в таблице продукции — остаток менее 50 единиц. Пополните запасы." styleClass="hint-text"/>
+                            <Label text="🟢  Зелёные строки в заявках — выполненные заказы." styleClass="hint-text"/>
+                            <Label text="🔴  Красные строки в заявках — отменённые заказы." styleClass="hint-text"/>
+                            <Label text="💡  Нажмите на строку таблицы для редактирования." styleClass="hint-text"/>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- ── ПРОДУКЦИЯ ── -->
+            <Tab text="🥛  Продукция">
+                <BorderPane>
+                    <top>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="inner-bar">
+                            <padding><Insets top="10" right="14" bottom="10" left="14"/></padding>
+                            <Label text="Ассортимент и склад" styleClass="inner-bar-title"/>
+                            <HBox HBox.hgrow="ALWAYS"/>
+                            <TextField fx:id="pSearch" promptText="Поиск по названию..." prefWidth="220"/>
+                            <Button text="Найти" onAction="#onProductSearch" styleClass="primary-btn"/>
+                        </HBox>
+                    </top>
+                    <center>
+                        <TableView fx:id="productTable">
+                            <columns>
+                                <TableColumn fx:id="pColId"       text="ID"        prefWidth="50"/>
+                                <TableColumn fx:id="pColName"     text="Название"  prefWidth="230"/>
+                                <TableColumn fx:id="pColCategory" text="Категория" prefWidth="110"/>
+                                <TableColumn fx:id="pColPrice"    text="Цена, ₽"   prefWidth="90"/>
+                                <TableColumn fx:id="pColStock"    text="Остаток"   prefWidth="90"/>
+                                <TableColumn fx:id="pColUnit"     text="Ед."       prefWidth="70"/>
+                            </columns>
+                            <placeholder><Label text="Нет данных" style="-fx-text-fill:#aaa;"/></placeholder>
+                        </TableView>
+                    </center>
+                    <right>
+                        <VBox spacing="8" prefWidth="250" styleClass="form-panel">
+                            <padding><Insets top="16" right="14" bottom="16" left="14"/></padding>
+                            <Label text="Редактирование" styleClass="panel-title"/>
+                            <Separator/>
+                            <Label text="Название *" styleClass="form-label"/>
+                            <TextField fx:id="pName" promptText="Молоко 3.2%"/>
+                            <Label text="Категория" styleClass="form-label"/>
+                            <ComboBox fx:id="pCategory" maxWidth="Infinity"/>
+                            <Label text="Цена (руб.)" styleClass="form-label"/>
+                            <TextField fx:id="pPrice" promptText="0.00"/>
+                            <Label text="Остаток" styleClass="form-label"/>
+                            <TextField fx:id="pStock" promptText="0"/>
+                            <Label text="Единица" styleClass="form-label"/>
+                            <ComboBox fx:id="pUnit" maxWidth="Infinity"/>
+                            <Separator/>
+                            <Button text="💾  Сохранить" maxWidth="Infinity"
+                                    onAction="#onProductSave" styleClass="primary-btn"/>
+                            <Button text="Очистить" maxWidth="Infinity"
+                                    onAction="#onProductClear" styleClass="secondary-btn"/>
+                            <Button fx:id="pDeleteBtn" text="🗑  Удалить" maxWidth="Infinity"
+                                    onAction="#onProductDelete" styleClass="danger-btn" disable="true"/>
+                        </VBox>
+                    </right>
+                </BorderPane>
+            </Tab>
+
+            <!-- ── ПОСТАВЩИКИ ── -->
+            <Tab text="🚛  Поставщики">
+                <BorderPane>
+                    <top>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="inner-bar">
+                            <padding><Insets top="10" right="14" bottom="10" left="14"/></padding>
+                            <Label text="База поставщиков сырья" styleClass="inner-bar-title"/>
+                        </HBox>
+                    </top>
+                    <center>
+                        <TableView fx:id="supplierTable">
+                            <columns>
+                                <TableColumn fx:id="sColId"      text="ID"           prefWidth="50"/>
+                                <TableColumn fx:id="sColName"    text="Организация"  prefWidth="200"/>
+                                <TableColumn fx:id="sColContact" text="Контакт"      prefWidth="150"/>
+                                <TableColumn fx:id="sColPhone"   text="Телефон"      prefWidth="140"/>
+                                <TableColumn fx:id="sColAddress" text="Адрес"        prefWidth="240"/>
+                            </columns>
+                            <placeholder><Label text="Нет данных" style="-fx-text-fill:#aaa;"/></placeholder>
+                        </TableView>
+                    </center>
+                    <right>
+                        <VBox spacing="8" prefWidth="250" styleClass="form-panel">
+                            <padding><Insets top="16" right="14" bottom="16" left="14"/></padding>
+                            <Label text="Редактирование" styleClass="panel-title"/>
+                            <Separator/>
+                            <Label text="Название *" styleClass="form-label"/>
+                            <TextField fx:id="sName" promptText="ОАО «Агро-Молоко»"/>
+                            <Label text="Контактное лицо" styleClass="form-label"/>
+                            <TextField fx:id="sContact" promptText="Иванов И.И."/>
+                            <Label text="Телефон" styleClass="form-label"/>
+                            <TextField fx:id="sPhone" promptText="+7 (845) 000-00-00"/>
+                            <Label text="Адрес" styleClass="form-label"/>
+                            <TextField fx:id="sAddress" promptText="г. Энгельс, ул. ..."/>
+                            <Separator/>
+                            <Button text="💾  Сохранить" maxWidth="Infinity"
+                                    onAction="#onSupplierSave" styleClass="primary-btn"/>
+                            <Button text="Очистить" maxWidth="Infinity"
+                                    onAction="#onSupplierClear" styleClass="secondary-btn"/>
+                            <Button fx:id="sDeleteBtn" text="🗑  Удалить" maxWidth="Infinity"
+                                    onAction="#onSupplierDelete" styleClass="danger-btn" disable="true"/>
+                        </VBox>
+                    </right>
+                </BorderPane>
+            </Tab>
+
+            <!-- ── ЗАЯВКИ ── -->
+            <Tab text="📋  Заявки">
+                <BorderPane>
+                    <top>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="inner-bar">
+                            <padding><Insets top="10" right="14" bottom="10" left="14"/></padding>
+                            <Label text="Заявки от покупателей" styleClass="inner-bar-title"/>
+                        </HBox>
+                    </top>
+                    <center>
+                        <TableView fx:id="orderTable">
+                            <columns>
+                                <TableColumn fx:id="oColId"     text="ID"       prefWidth="50"/>
+                                <TableColumn fx:id="oColClient" text="Клиент"   prefWidth="210"/>
+                                <TableColumn fx:id="oColDate"   text="Дата"     prefWidth="110"/>
+                                <TableColumn fx:id="oColStatus" text="Статус"   prefWidth="110"/>
+                                <TableColumn fx:id="oColTotal"  text="Сумма, ₽" prefWidth="110"/>
+                            </columns>
+                            <placeholder><Label text="Нет данных" style="-fx-text-fill:#aaa;"/></placeholder>
+                        </TableView>
+                    </center>
+                    <right>
+                        <VBox spacing="8" prefWidth="260" styleClass="form-panel">
+                            <padding><Insets top="16" right="14" bottom="16" left="14"/></padding>
+                            <Label text="Новая заявка" styleClass="panel-title"/>
+                            <Separator/>
+                            <Label text="Клиент *" styleClass="form-label"/>
+                            <TextField fx:id="oClient" promptText="ООО «Торговый дом»"/>
+                            <Label text="Сумма (руб.)" styleClass="form-label"/>
+                            <TextField fx:id="oTotal" promptText="0.00"/>
+                            <Button text="➕  Создать заявку" maxWidth="Infinity"
+                                    onAction="#onOrderCreate" styleClass="primary-btn"/>
+                            <Separator/>
+                            <Label text="Изменить статус" styleClass="panel-title"/>
+                            <ComboBox fx:id="oStatus" maxWidth="Infinity"/>
+                            <Button fx:id="oStatusBtn" text="✔  Применить статус" maxWidth="Infinity"
+                                    onAction="#onOrderChangeStatus" styleClass="secondary-btn" disable="true"/>
+                            <Separator/>
+                            <Button text="Очистить" maxWidth="Infinity"
+                                    onAction="#onOrderClear" styleClass="secondary-btn"/>
+                            <Button fx:id="oDeleteBtn" text="🗑  Удалить" maxWidth="Infinity"
+                                    onAction="#onOrderDelete" styleClass="danger-btn" disable="true"/>
+                        </VBox>
+                    </right>
+                </BorderPane>
+            </Tab>
+
+        </TabPane>
+    </center>
+</BorderPane>

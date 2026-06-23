@@ -1,0 +1,244 @@
+/* ═══════════════════════════════════════════════════════════════
+   ООО «Молочный комбинат энгельсский» — стиль v2
+   ═══════════════════════════════════════════════════════════════ */
+
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #F0F4F8;
+}
+
+/* ─── Шапка приложения ─────────────────────────────────────── */
+.app-header {
+    -fx-background-color: #1A3C5E;
+    -fx-min-height: 52px;
+    -fx-pref-height: 52px;
+    -fx-effect: dropshadow(gaussian, #00000040, 6, 0, 0, 2);
+}
+.header-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+.header-btn {
+    -fx-background-color: #2A5C8E;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-padding: 6 14 6 14;
+    -fx-font-size: 12px;
+}
+.header-btn:hover { -fx-background-color: #3A7ABE; }
+.header-logout-btn {
+    -fx-background-color: #C0392B;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-padding: 6 14 6 14;
+    -fx-font-size: 12px;
+}
+.header-logout-btn:hover { -fx-background-color: #A93226; }
+
+/* ─── Вкладки ──────────────────────────────────────────────── */
+.main-tabs {
+    -fx-background-color: #F0F4F8;
+    -fx-tab-min-height: 42px;
+}
+.main-tabs .tab-header-area .tab-header-background {
+    -fx-background-color: #1A3C5E;
+}
+.main-tabs .tab {
+    -fx-background-color: transparent;
+    -fx-padding: 8 20 8 20;
+    -fx-cursor: hand;
+}
+.main-tabs .tab .tab-label {
+    -fx-text-fill: #A8C4DC;
+    -fx-font-size: 13px;
+}
+.main-tabs .tab:selected {
+    -fx-background-color: #F0F4F8;
+    -fx-background-radius: 6 6 0 0;
+}
+.main-tabs .tab:selected .tab-label {
+    -fx-text-fill: #1A3C5E;
+    -fx-font-weight: bold;
+}
+.main-tabs .tab:hover .tab-label {
+    -fx-text-fill: white;
+}
+.tab-scroll { -fx-background-color: transparent; }
+.tab-content { -fx-background-color: transparent; }
+
+/* ─── Внутренняя панель разделов ───────────────────────────── */
+.inner-bar {
+    -fx-background-color: white;
+    -fx-border-color: #D8E4EF;
+    -fx-border-width: 0 0 1 0;
+    -fx-min-height: 46px;
+}
+.inner-bar-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1A3C5E;
+}
+
+/* ─── Карточки статистики ──────────────────────────────────── */
+.stat-card {
+    -fx-background-radius: 10;
+    -fx-padding: 18 20 18 20;
+    -fx-effect: dropshadow(gaussian, #00000026, 8, 0, 0, 3);
+    -fx-min-width: 160;
+    -fx-spacing: 4;
+}
+.stat-card-blue   { -fx-background-color: #1A6BB0; }
+.stat-card-green  { -fx-background-color: #27AE60; }
+.stat-card-teal   { -fx-background-color: #16A085; }
+.stat-card-orange { -fx-background-color: #E67E22; }
+.stat-card-purple { -fx-background-color: #8E44AD; }
+.stat-card-gray   { -fx-background-color: #5D6D7E; }
+
+.stat-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: white;
+}
+.stat-value {
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+.stat-hint {
+    -fx-font-size: 11px;
+    -fx-text-fill: #DDDDDD;
+}
+
+/* ─── Подсказки ─────────────────────────────────────────────── */
+.hint-box {
+    -fx-background-color: #EBF5FB;
+    -fx-background-radius: 8;
+    -fx-padding: 14 18 14 18;
+    -fx-border-color: #AED6F1;
+    -fx-border-radius: 8;
+}
+.hint-text {
+    -fx-font-size: 13px;
+    -fx-text-fill: #1A3C5E;
+}
+
+/* ─── Заголовки секций ──────────────────────────────────────── */
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1A3C5E;
+}
+.panel-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1A3C5E;
+}
+.form-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #5A7A9A;
+}
+
+/* ─── Кнопки ────────────────────────────────────────────────── */
+.primary-btn {
+    -fx-background-color: #1A6BB0;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-padding: 8 16 8 16;
+}
+.primary-btn:hover    { -fx-background-color: #155A97; }
+.primary-btn:disabled { -fx-opacity: 0.55; }
+
+.secondary-btn {
+    -fx-background-color: #E4EBF3;
+    -fx-text-fill: #1A3C5E;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-padding: 8 16 8 16;
+}
+.secondary-btn:hover { -fx-background-color: #C8D8EC; }
+
+.danger-btn {
+    -fx-background-color: #C0392B;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-padding: 8 16 8 16;
+}
+.danger-btn:hover    { -fx-background-color: #A93226; }
+.danger-btn:disabled { -fx-opacity: 0.35; }
+
+/* ─── Поля ввода ────────────────────────────────────────────── */
+.text-field, .password-field, .combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #C3D5E8;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6 10 6 10;
+}
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #1A6BB0;
+}
+
+/* ─── Таблицы ───────────────────────────────────────────────── */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-width: 0;
+}
+.table-view .column-header-background {
+    -fx-background-color: #1A3C5E;
+}
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: #2A5C8E;
+    -fx-border-width: 0 1 0 0;
+}
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+.table-row-cell          { -fx-background-color: white;   -fx-border-color: #EEF3F9; -fx-border-width: 0 0 1 0; }
+.table-row-cell:odd      { -fx-background-color: #F7FAFD; }
+.table-row-cell:selected { -fx-background-color: #BDD9F2; }
+.table-row-cell:hover    { -fx-background-color: #E3F0FB; }
+
+/* ─── Боковая форма ─────────────────────────────────────────── */
+.form-panel {
+    -fx-background-color: white;
+    -fx-border-color: #D0DEEE;
+    -fx-border-width: 0 0 0 1;
+}
+
+/* ─── Экран входа ───────────────────────────────────────────── */
+.login-left-panel {
+    -fx-background-color: linear-gradient(to bottom, #1A3C5E, #1A6BB0);
+    -fx-min-height: 720;
+}
+.login-right-panel {
+    -fx-background-color: white;
+    -fx-min-height: 720;
+}
+.login-brand-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+.login-welcome {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1A3C5E;
+}
+.login-sub {
+    -fx-font-size: 14px;
+    -fx-text-fill: #7A9AB8;
+}
+.login-field {
+    -fx-pref-height: 40px;
+    -fx-font-size: 13px;
+}

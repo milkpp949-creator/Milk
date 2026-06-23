@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.milkplant.controller.LoginController"
+            prefWidth="1100" prefHeight="720"
+            stylesheets="@../css/style.css">
+
+    <center>
+        <HBox alignment="CENTER" prefWidth="1100" prefHeight="720">
+
+            <!-- Левая синяя панель -->
+            <VBox alignment="CENTER" spacing="12" prefWidth="460"
+                  styleClass="login-left-panel">
+                <padding><Insets top="60" right="50" bottom="60" left="50"/></padding>
+                <Label text="🥛" style="-fx-font-size:52px;"/>
+                <Label text="Молочный комбинат" styleClass="login-brand-title"/>
+                <Label text="энгельсский" styleClass="login-brand-title"/>
+                <Label text="ООО" style="-fx-font-size:13px; -fx-text-fill: rgba(255,255,255,0.7);"/>
+                <Separator style="-fx-background-color: rgba(255,255,255,0.3);" prefWidth="200"/>
+                <Label text="Система управления производством" style="-fx-font-size:13px; -fx-text-fill: rgba(255,255,255,0.8); -fx-text-alignment:center; -fx-wrap-text:true;" prefWidth="300"/>
+            </VBox>
+
+            <!-- Правая форма -->
+            <VBox alignment="CENTER" spacing="16" HBox.hgrow="ALWAYS"
+                  styleClass="login-right-panel">
+                <padding><Insets top="60" right="70" bottom="60" left="70"/></padding>
+                <Label text="Добро пожаловать" styleClass="login-welcome"/>
+                <Label text="Войдите в свой аккаунт" styleClass="login-sub"/>
+
+                <VBox spacing="6" maxWidth="360">
+                    <Label text="Email" styleClass="form-label"/>
+                    <TextField fx:id="emailField" promptText="your@email.com" styleClass="login-field"/>
+                    <Label text="Пароль" styleClass="form-label"/>
+                    <PasswordField fx:id="passwordField" promptText="••••••••" styleClass="login-field"/>
+                </VBox>
+
+                <VBox spacing="8" maxWidth="360">
+                    <Button fx:id="loginBtn" text="Войти" maxWidth="Infinity"
+                            onAction="#onLogin" styleClass="primary-btn" prefHeight="42"/>
+                    <Button text="Создать аккаунт" maxWidth="Infinity"
+                            onAction="#onRegister" styleClass="secondary-btn" prefHeight="38"/>
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>
